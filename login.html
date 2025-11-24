@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Login — SecureLife</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#005baa;
+      --brand-700:#003a78;
+      --accent:#ffcc00;
+      --card:#fff;
+      --text:#102027;
+      --muted:#64707a;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;height:100%;width:100%}
+    body{
+      font-family:Inter,system-ui,Arial;
+      color:var(--text);
+      background:linear-gradient(135deg,#005baa 0%,#003a78 50%,#001f3d 100%);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    /* Animated background shapes */
+    body::before{
+      content:'';
+      position:fixed;
+      top:-40%;
+      right:-10%;
+      width:500px;
+      height:500px;
+      background:radial-gradient(circle,rgba(255,204,0,0.08),transparent);
+      border-radius:50%;
+      animation:float 8s ease-in-out infinite;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      bottom:-20%;
+      left:-15%;
+      width:400px;
+      height:400px;
+      background:radial-gradient(circle,rgba(255,255,255,0.05),transparent);
+      border-radius:50%;
+      animation:float-reverse 10s ease-in-out infinite;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    @keyframes float{0%,100%{transform:translate(0,0)} 50%{transform:translateY(-20px) translateX(20px)}}
+    @keyframes float-reverse{0%,100%{transform:translate(0,0)} 50%{transform:translateY(15px) translateX(-15px)}}
+
+    /* Card Styling */
+    .auth-card{
+      background:var(--card);
+      border-radius:16px;
+      box-shadow:0 25px 50px rgba(0,0,0,0.1);
+      padding:40px;
+      width:100%;
+      max-width:400px;
+      z-index:1;
+      position:relative;
+      margin:auto; /* Center the card */
+    }
+
+    .form-control:focus, .btn:focus{
+        box-shadow:0 0 0 0.25rem rgba(0,91,170,0.25)!important;
+        border-color:var(--brand);
+    }
+
+    .alert-danger{background-color:#ffe0e0;border-color:#ff8080;color:#c00}
+    .alert-success{background-color:#e0ffe0;border-color:#80ff80;color:#0c0}
+
+    @media (max-width:480px){
+        .auth-card{padding:25px!important}
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container d-flex flex-grow-1 py-5">
+    <div class="auth-card">
+      <div class="text-center mb-5">
+        <a href="index.html" class="d-inline-block">
+          <img src="Image/Gemini_Generated_Image_a71vuwa71vuwa71v.png" width="80" alt="SecureLife Logo" class="mb-4">
+        </a>
+        <h2 class="h4 fw-bold" style="color:var(--brand-700)">Client Login</h2>
+        <p class="text-muted">Access your personalized policy dashboard.</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" class="form-control" id="email" placeholder="you@example.com" required aria-required="true">
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+        
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" placeholder="••••••••" required aria-required="true">
+          <div class="invalid-feedback">Password is required.</div>
+        </div>
+        
+        <div class="d-flex justify-content-between mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">Remember me</label>
+          </div>
+          <a href="#" style="color:var(--brand);font-size:14px">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3" id="loginBtn" style="background:var(--brand);border-color:var(--brand)">
+          <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+           <a href="index.html"> Log In</a>
+        </button>
+        
+
+        <div id="statusMessage" class="mt-3" style="display:none;font-size:14px" role="alert" aria-live="polite" aria-atomic="true"></div>
+      </form>
+      
+      <div class="text-center mt-4">
+          <p class="text-muted mb-0" style="font-size:14px">Don't have an account? <a href="#" style="color:var(--brand)">Register here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center py-3" style="color:rgba(255,255,255,0.7);font-size:14px">
+    © 2024 SecureLife. <a href="index.html" style="color:rgba(255,255,255,0.8);text-decoration:underline">Back to Home</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('loginForm');
+      const email = document.getElementById('email');
+      const pass = document.getElementById('password');
+      const remember = document.getElementById('rememberMe');
+      const btn = document.getElementById('loginBtn');
+      const msg = document.getElementById('statusMessage');
+
+      function showMsg(message, isSuccess) {
+          msg.style.display = 'block';
+          msg.className = 'mt-3 ' + (isSuccess ? 'alert alert-success' : 'alert alert-danger');
+          msg.innerHTML = message;
+      }
+
+      // Load remembered email on page load
+      try {
+        const rememberedEmail = localStorage.getItem('sl_remember_email');
+        if(rememberedEmail) {
+          email.value = rememberedEmail;
+          remember.checked = true;
+        }
+      } catch(e){}
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        form.classList.remove('was-validated');
+        
+        if(!form.checkValidity()){
+          form.classList.add('was-validated');
+          showMsg('Please correct the highlighted fields.', false);
+          return;
+        }
+
+        // Remember email if checked
+        try {
+          if(remember.checked) 
+            localStorage.setItem('sl_remember_email', email.value.trim());
+          else 
+            localStorage.removeItem('sl_remember_email');
+        } catch(e){}
+
+        // Show spinner
+        const spinner = btn.querySelector('.spinner-border');
+        spinner.classList.remove('d-none');
+        btn.setAttribute('disabled','true');
+
+        // Simulate authentication
+        setTimeout(() => {
+          spinner.classList.add('d-none');
+          btn.removeAttribute('disabled');
+
+          const eVal = email.value.trim();
+          const pVal = pass.value;
+
+          if(eVal === 'admin@securelife.com' && pVal === '12345'){
+            showMsg('✓ Login successful — redirecting to dashboard...', true);
+            try { sessionStorage.setItem('sl_logged_in','1'); } catch(e){}
+            setTimeout(()=> location.href = 'index.html', 1200);
+          } else {
+            showMsg('✗ Invalid email or password. Try again.', false);
+            pass.value = '';
+            pass.focus();
+          }
+        }, 1500);
+
+      });
+    });
+  </script>
+</body>
+</html>

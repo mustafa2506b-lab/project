@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Insurance Plans — SecureLife</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/css/aos.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* CSS Variables - Consistent with Home Page */
+    :root{
+        --brand:#005baa; /* SecureLife Blue */
+        --brand-700:#003a78;
+        --accent:#ffcc00; /* SecureLife Yellow */
+        --muted:#6b7280;
+        --bg:#f4f7fb;
+        --card:#ffffff;
+        --text:#172026;
+        --focus: rgba(0,123,255,0.25);
+    }
+    /* Dark Theme Variables */
+    [data-theme="dark"]{
+        --bg:#0b1220; --card:#071226; --text:#e6eef8; --muted:#9aa6b2; --focus: rgba(255,204,0,0.14);
+    }
+
+    /* Base & Utility Styles */
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.45;margin:0}
+    a {color:var(--brand);text-decoration:none; transition: all 0.3s;}
+    a:hover {color:var(--brand-700);}
+    a:focus, button:focus, input:focus {outline:3px solid var(--focus); outline-offset:2px}
+
+    /* Navbar & Header (Copied from Home Page for consistency) */
+    header.navbar{background:linear-gradient(90deg,var(--brand),var(--brand-700));box-shadow:0 4px 18px rgba(2,36,71,0.08)}
+    .navbar-brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff!important}
+    .navbar-brand img{width:48px;height:48px;object-fit:contain}
+    .navbar-brand-text{font-size:1.1rem}
+    .navbar-brand-sub{font-size:11px;color:rgba(255,255,255,0.7);font-weight:400}
+    .nav-link{
+        color:#fff!important; transition:all 0.3s ease; font-weight:500;
+        padding-right:1rem!important; padding-left:1rem!important;
+    }
+    .nav-link:hover{opacity:0.85;}
+    .navbar-nav .nav-item {margin:0 4px;}
+    .navbar-nav .nav-link.active{color:var(--accent)!important; font-weight:700;}
+    .navbar-toggler, .nav-item.d-lg-none { display: none !important; }
+    @media (min-width: 992px) {
+        .navbar-collapse { display: flex!important; flex-basis: auto; }
+        .navbar-nav { flex-direction: row; margin-left: auto!important; margin-right: 1rem; }
+    }
+    .theme-toggle{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;transition:all 0.3s}
+    .theme-toggle:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.3)}
+
+    /* Components (Copied from Home Page for consistency) */
+    .btn-accent{background:var(--accent);color:#111;font-weight:700;border-radius:10px;padding:10px 18px;box-shadow:0 6px 18px rgba(0,0,0,0.12);border:0;transition:all 0.3s}
+    .btn-accent:hover{background:#ffc107;transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,0.15)}
+    .card-curve{
+        border-radius:12px; background:var(--card); transition:all 0.3s; 
+        box-shadow:0 6px 20px rgba(8,25,56,0.06); transform: translateY(0);
+    }
+    .card-curve:hover{box-shadow:0 10px 30px rgba(8,25,56,0.12); transform: translateY(-3px);}
+
+    /* Pricing Card Specific */
+    .price-badge{background:var(--accent);color:#111;padding:4px 10px;border-radius:8px;font-weight:700}
+    .plan-header{background:var(--brand);color:#fff;border-radius:12px 12px 0 0;padding:1rem}
+    .plan-price{font-size:3rem;font-weight:700;color:var(--brand)}
+    .plan-price small{font-size:1rem;font-weight:400;color:var(--muted)}
+    .list-unstyled li i{color:var(--brand);margin-right:8px}
+
+    /* Footer (Copied from Home Page for consistency) */
+    footer{background:linear-gradient(180deg,var(--brand-700),#012B4D);color:#fff;padding:40px 0}
+    footer a{color:rgba(255,255,255,0.9)}
+    footer a:hover{color:#fff;text-decoration:underline}
+    .social a{color:rgba(255,255,255,0.95);margin-right:12px;text-decoration:none;transition:all 0.3s}
+    .social a:hover{color:var(--accent);transform:scale(1.15)}
+    .newsletter-msg{display:none;font-size:0.85rem; color: #3cff3c;}
+    .footer-legal a{color:rgba(255,255,255,0.8);margin-right:12px}
+    #backToTop{position:fixed;right:18px;bottom:18px;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(2,36,71,0.16);z-index:999;cursor:pointer;border:none;transition:all 0.3s; display: none;}
+  </style>
+</head>
+<body>
+
+  <header class="navbar sticky-top" role="banner" aria-label="Main header">
+    <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand" href="index.html" aria-label="SecureLife Home">
+            <img src="Image/Gemini_Generated_Image_a71vuwa71vuwa71v.png" alt="SecureLife logo" loading="lazy">
+            <div>
+                <div class="navbar-brand-text">Dreamweaver - Insurance</div>
+                <div class="navbar-brand-sub">Insurance & Protection</div>
+            </div>
+        </a>
+        
+        <nav class="collapse navbar-collapse show" id="navMenu" role="navigation" aria-label="Primary navigation">
+            <ul class="navbar-nav align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link active" href="insurance.html">Insurance Plans</a></li>
+                <li class="nav-item"><a class="nav-link" href="help.html">Help & FAQ</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="ms-auto d-flex align-items-center gap-2">
+            <a class="text-white me-2 d-none d-sm-inline" href="tel:+923001234567" aria-label="Call +92 300 1234567">
+                <i class="fa fa-phone" aria-hidden="true"></i> +92 300 1234567
+            </a>
+            
+            <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle dark/light theme">
+                <i class="fa fa-moon" aria-hidden="true"></i>
+                <span class="visually-hidden">Toggle theme</span>
+            </button>
+            
+            <a href="contact.html" class="btn btn-outline-light btn-sm d-none d-lg-inline">Get Quote</a>
+            <a href="login.html" class="btn btn-light btn-sm d-none d-lg-inline" title="Sign in to dashboard">
+                <i class="fa fa-user me-1" aria-hidden="true"></i>Login
+            </a>
+        </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="py-5" aria-labelledby="plansHeader">
+        <div class="container">
+            <h1 id="plansHeader" class="display-6 fw-bold mb-3" data-aos="fade-up">Find Your Perfect Plan</h1>
+            <p class="lead text-muted mb-5" data-aos="fade-up" data-aos-delay="100">Simple, flexible, and affordable plans for all your needs.</p>
+            
+            <div class="row g-4 justify-content-center">
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="card card-curve h-100">
+                        <div class="plan-header">
+                            <h5 class="mb-0">Health Coverage</h5>
+                        </div>
+                        <div class="card-body text-center py-4">
+                            <p class="plan-price">PKR 5,000<small>/mo</small></p>
+                            <p class="text-muted small mb-3">For individuals and families.</p>
+                            <ul class="list-unstyled text-start mx-auto" style="max-width:250px">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Cashless Hospitalization</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Network of 500+ Hospitals</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Critical Illness Cover (Add-on)</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> 24/7 Claim Support</li>
+                            </ul>
+                            <a href="contact.html?plan=health" class="btn btn-accent mt-3">Get Health Quote</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
+                    <div class="card card-curve h-100 border border-3" style="border-color:var(--accent)!important">
+                        <div class="plan-header" style="background:var(--brand-700)">
+                            <h5 class="mb-0">Car Protection <span class="price-badge float-end">POPULAR</span></h5>
+                        </div>
+                        <div class="card-body text-center py-4">
+                            <p class="plan-price" style="color:var(--accent)">PKR 8,500<small>/mo</small></p>
+                            <p class="text-muted small mb-3">Comprehensive vehicle coverage.</p>
+                            <ul class="list-unstyled text-start mx-auto" style="max-width:250px">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Accidental Damage Repair</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Theft and Fire Cover</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Zero Depreciation (Add-on)</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> 24/7 Roadside Assistance</li>
+                            </ul>
+                            <a href="contact.html?plan=car" class="btn btn-accent mt-3">Get Car Quote</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card card-curve h-100">
+                        <div class="plan-header">
+                            <h5 class="mb-0">Life Assurance</h5>
+                        </div>
+                        <div class="card-body text-center py-4">
+                            <p class="plan-price">PKR 3,000<small>/mo</small></p>
+                            <p class="text-muted small mb-3">Financial security for your family.</p>
+                            <ul class="list-unstyled text-start mx-auto" style="max-width:250px">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Term Life Plans</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Guaranteed Sum Assured</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Tax Benefits (as per law)</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Flexible Payment Options</li>
+                            </ul>
+                            <a href="contact.html?plan=life" class="btn btn-accent mt-3">Get Life Quote</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="my-5 container" data-aos="fade-up">
+
+    <section class="py-5" aria-labelledby="quoteHeader">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card card-curve p-4 shadow-lg" data-aos="fade-up">
+                        <h2 id="quoteHeader" class="h4 mb-3">Quick Quote Calculator</h2>
+                        <p class="text-muted mb-4">Tell us your basic needs, and we'll estimate your premium.</p>
+
+                        <form id="quoteForm" novalidate>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="planType" class="form-label">Select Plan</label>
+                                    <select id="planType" class="form-select" required>
+                                        <option value="" selected disabled>Choose...</option>
+                                        <option value="health">Health Insurance</option>
+                                        <option value="car">Car Insurance</option>
+                                        <option value="life">Life Insurance</option>
+                                        <option value="business">Business Insurance</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a plan type.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="coverageAmount" class="form-label">Desired Coverage (PKR)</label>
+                                    <input type="number" id="coverageAmount" class="form-control" placeholder="e.g., 1000000" min="10000" required>
+                                    <div class="invalid-feedback">Enter a minimum coverage amount (e.g., 10,000).</div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" id="fullName" class="form-control" required>
+                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                    <div class="invalid-feedback">Enter a valid email address.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button id="quoteBtn" class="btn btn-primary" type="submit" style="background:var(--brand-700);border-color:var(--brand-700)">
+                                    <span class="spinner-border spinner-border-sm d-none me-2" role="status" aria-hidden="true"></span>
+                                    Request Quote
+                                </button>
+                                <a href="help.html" class="btn btn-outline-secondary ms-2">Need Help?</a>
+                            </div>
+                            <div id="quoteStatus" class="mt-3" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <strong>SecureLife Insurance</strong>
+                <p class="text-muted small mt-2">
+                    Garden Center, Karachi<br>
+                    Phone: <a href="tel:+923001234567">+92 300 1234567</a><br>
+                    Email: <a href="mailto:support@securelife.com">support@securelife.com</a>
+                </p>
+                <div class="social mt-3">
+                    <a href="#" aria-label="Follow on Facebook" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Follow on Twitter" title="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Follow on LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <h6>Quick Links</h6>
+                <ul class="list-unstyled mt-3 small">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a class="text-white" href="insurance.html">Plans & Pricing</a></li>
+                    <li><a href="help.html">Help Center</a></li>
+                    <li><a href="login.html">Login Dashboard</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h6>Newsletter</h6>
+                <p class="small text-muted">Get insurance tips and updates delivered to your inbox.</p>
+                <form id="newsletterForm" class="d-flex gap-2" onsubmit="return false;" aria-live="polite" aria-atomic="true">
+                    <input id="newsletterEmail" type="email" class="form-control form-control-sm" 
+                            placeholder="Email address" aria-label="Email for newsletter subscription" required>
+                    <button id="newsletterBtn" class="btn btn-accent btn-sm" type="submit">Subscribe</button>
+                </form>
+                <div id="newsletterMsg" class="newsletter-msg mt-2" role="status" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <hr class="my-4" style="border-color:rgba(255,255,255,0.06)">
+        
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <small>© 2025 SecureLife Insurance • All rights reserved</small>
+            <div class="footer-legal">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="sitemap.xml">Sitemap</a>
+            </div>
+        </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" title="Back to top" aria-label="Scroll back to top">
+    <i class="fa fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/js/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AOS.init({once:true,duration:650});
+
+      // Unified JS functions (Theme Toggle, Back to Top, Newsletter)
+      const themeToggle = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      const saved = localStorage.getItem('site-theme');
+      if (saved) root.setAttribute('data-theme', saved);
+      
+      const setThemeIcon = () => {
+          const isDark = root.getAttribute('data-theme') === 'dark';
+          themeToggle.innerHTML = isDark ? 
+              '<i class="fa fa-sun" aria-hidden="true"></i><span class="visually-hidden">Light mode</span>' : 
+              '<i class="fa fa-moon" aria-hidden="true"></i><span class="visually-hidden">Dark mode</span>';
+          themeToggle.setAttribute('aria-pressed', isDark);
+      };
+      setThemeIcon(); 
+      themeToggle.addEventListener('click', () => {
+          const cur = root.getAttribute('data-theme') === 'dark' ? null : 'dark';
+          if (cur) root.setAttribute('data-theme', cur); 
+          else root.removeAttribute('data-theme');
+          localStorage.setItem('site-theme', cur || '');
+          setThemeIcon();
+      });
+
+      const backToTop = document.getElementById('backToTop');
+      const toggleBackButton = () => { backToTop.style.display = (window.scrollY > 300) ? 'flex' : 'none'; };
+      window.addEventListener('scroll', toggleBackButton);
+      backToTop.addEventListener('click', () => { window.scrollTo({top:0, behavior:'smooth'}); });
+      toggleBackButton();
+
+      // Quote form handling (Existing logic preserved)
+      const form = document.getElementById('quoteForm');
+      const status = document.getElementById('quoteStatus');
+      const btn = document.getElementById('quoteBtn');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        form.classList.remove('was-validated');
+        if (!form.checkValidity()) {
+          form.classList.add('was-validated');
+          status.innerHTML = '<div class="alert alert-warning mb-0">Please correct the highlighted fields.</div>';
+          return;
+        }
+
+        const spinner = btn.querySelector('.spinner-border');
+        spinner.classList.remove('d-none');
+        btn.setAttribute('disabled', 'true');
+
+        setTimeout(() => {
+          spinner.classList.add('d-none');
+          btn.removeAttribute('disabled');
+          status.innerHTML = '<div class="alert alert-success mb-0">✓ Quote request received. Our advisor will contact you within 24 hours.</div>';
+          form.reset(); 
+          form.classList.remove('was-validated');
+        }, 1500);
+      });
+
+      // Newsletter Subscription Handler (Copied from Home Page)
+      const nForm = document.getElementById('newsletterForm');
+      const nEmail = document.getElementById('newsletterEmail');
+      const nMsg = document.getElementById('newsletterMsg');
+      
+      nForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          nMsg.style.display = 'block';
+          if (!nEmail.value || !/.+@.+\..+/.test(nEmail.value)) {
+              nMsg.textContent = 'Please enter a valid email address.';
+              nMsg.style.color = 'var(--accent)'; 
+              return;
+          }
+          const nBtn = document.getElementById('newsletterBtn');
+          nBtn.disabled = true;
+          nBtn.textContent = 'Subscribing...';
+          
+          setTimeout(() => {
+              nBtn.disabled = false;
+              nBtn.textContent = 'Subscribe';
+              nMsg.style.color = '#3cff3c'; 
+              nMsg.textContent = '✓ Thanks — subscription received!';
+              nEmail.value = '';
+          }, 900);
+      });
+    });
+  </script>
+</body>
+</html>

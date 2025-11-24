@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SecureLife Insurance — Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* CSS Variables - Blue, Gold, and Dark Mode Support */
+        :root{
+            --brand:#005baa; /* SecureLife Blue */
+            --brand-700:#003a78;
+            --accent:#ffcc00; /* SecureLife Yellow */
+            --muted:#6b7280;
+            --bg:#f4f7fb;
+            --card:#ffffff;
+            --text:#172026;
+            --focus: rgba(0,123,255,0.25);
+        }
+        /* Dark Theme Variables */
+        [data-theme="dark"]{
+            --bg:#0b1220; --card:#071226; --text:#e6eef8; --muted:#9aa6b2; --focus: rgba(255,204,0,0.14);
+        }
+
+        /* Base & Utility Styles */
+        *{box-sizing:border-box}
+        body{font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.45;margin:0}
+        a {color:var(--brand);text-decoration:none; transition: all 0.3s;}
+        a:hover {color:var(--brand-700);}
+        a:focus, button:focus, input:focus {outline:3px solid var(--focus); outline-offset:2px}
+        .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+        .skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;background:#fff;padding:8px 12px;border-radius:6px;z-index:1100;color:var(--brand)}
+        
+        /* Navbar */
+        header.navbar{background:linear-gradient(90deg,var(--brand),var(--brand-700));box-shadow:0 4px 18px rgba(2,36,71,0.08)}
+        .navbar-brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff!important}
+        .navbar-brand img{width:48px;height:48px;object-fit:contain}
+        .navbar-brand-text{font-size:1.1rem}
+        .navbar-brand-sub{font-size:11px;color:rgba(255,255,255,0.7);font-weight:400}
+        .nav-link{
+            color:#fff!important; transition:all 0.3s ease; font-weight:500;
+            padding-right:1rem!important; padding-left:1rem!important;
+        }
+        .nav-link:hover{opacity:0.85;}
+        .navbar-nav .nav-item {margin:0 4px;}
+        .navbar-nav .nav-link.active{color:var(--accent)!important; font-weight:700;}
+        .navbar-toggler{border:none; color:#fff!important;}
+        .navbar-toggler:focus {box-shadow:0 0 0 3px var(--focus)}
+        @media (min-width: 992px) {
+            .navbar-collapse { display: flex!important; justify-content: space-between!important; }
+            .navbar-nav { flex-direction: row!important; }
+        }
+        
+        /* Custom Styles from index.html (Maintained) */
+        .hero-section{position:relative;background:linear-gradient(135deg,var(--brand),var(--brand-700));color:#fff;padding:80px 0 60px}
+        .hero-title{font-size:2.5rem;font-weight:700}
+        .hero-subtitle{font-size:1.2rem;opacity:0.9;max-width:600px}
+        .hero-image{width:100%;max-width:500px;height:auto;margin-top:20px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.2)}
+        .quote-form-card{background:var(--card);color:var(--text);border-radius:12px;padding:30px;box-shadow:0 12px 30px rgba(0,0,0,0.1)}
+        .quote-form-card h4{color:var(--brand-700)}
+        .btn-brand{background:var(--brand);color:#fff;border-color:var(--brand);transition:all 0.3s}
+        .btn-brand:hover{background:var(--brand-700);color:#fff;border-color:var(--brand-700)}
+        .section-title{color:var(--brand-700);font-weight:700;margin-bottom:2rem}
+        .feature-card,.accordion-item{background:var(--card);border-radius:12px;padding:25px;box-shadow:0 8px 30px rgba(2,6,23,0.06);border:none}
+        .feature-icon{color:var(--brand);font-size:36px;margin-bottom:15px}
+        .accordion-button:not(.collapsed){color:var(--brand);background-color:var(--bg)}
+        .testimonial-card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.05);margin-bottom:20px}
+        .testimonial-quote{font-style:italic;color:var(--text)}
+        .client-name{font-weight:600;color:var(--brand)}
+        .partner-logo{height:50px;filter:grayscale(100%);opacity:0.6;transition:all 0.3s}
+        .partner-logo:hover{filter:grayscale(0%);opacity:1}
+        .cta-section{background:var(--brand);color:#fff;padding:60px 0;text-align:center}
+        .cta-title{font-size:2rem;font-weight:700}
+        .footer-link{color:rgba(255,255,255,0.7)!important}
+        .footer-link:hover{color:#fff!important}
+        .back-to-top{position:fixed;bottom:25px;right:25px;width:40px;height:40px;background:var(--brand);color:#fff;border-radius:50%;display:none;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);z-index:1000}
+        .back-to-top:hover{background:var(--brand-700)}
+
+        @media (max-width:480px){
+            .auth-card{padding:25px!important}
+            .hero-title{font-size:2rem}
+            .hero-image{max-width:300px}
+            /* inidex.html file ke andar <style> tag mein isay add karein */
+.floating-chat-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:1000;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background-color:#25d366; /* WhatsApp Green */
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    transition:transform 0.3s;
+}
+.floating-chat-btn:hover{
+    transform:scale(1.05);
+    color:#fff;
+}
+/* Ab is style block ko band kar dein */
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="Image/Gemini_Generated_Image_a71vuwa71vuwa71v.png" alt="SecureLife Logo">
+                <div>
+                    <span class="navbar-brand-text">SecureLife</span>
+                    <div class="navbar-brand-sub">Insurance Agency</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="insurance.html">Insurance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="help.html">Help</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item d-lg-none"><a class="nav-link" href="tel:+923001234567">Call Us: +92 300 1234567</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <button id="themeToggle" class="btn btn-link text-white me-2" aria-label="Toggle theme"><i class="fa fa-sun"></i><span class="visually-hidden">Toggle theme</span></button>
+                    <a href="contact.html" class="btn btn-outline-light btn-sm d-none d-lg-inline me-2">Get Quote</a>
+                    <a href="login.html" class="btn btn-light btn-sm login-btn">
+                        <i class="fa fa-user me-1"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero-section">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                        <h1 class="hero-title">Protecting Your Future, Today.</h1>
+                        <p class="hero-subtitle mt-3">Comprehensive insurance plans tailored to give you peace of mind. Get covered in minutes with SecureLife.</p>
+                        <a href="insurance.html" class="btn btn-accent btn-lg mt-4" style="background:var(--accent);color:var(--brand);font-weight:700">Explore Plans <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <div class="quote-form-card">
+                            <h4 class="mb-4">Get a Quick Quote</h4>
+                            <form id="quoteForm" novalidate>
+                                <div class="mb-3">
+                                    <label for="insuranceType" class="form-label">Type of Insurance</label>
+                                    <select class="form-select" id="insuranceType" required>
+                                        <option value="">Select an option</option>
+                                        <option value="health">Health Insurance</option>
+                                        <option value="car">Car Insurance</option>
+                                        <option value="life">Life Insurance</option>
+                                        <option value="business">Business Insurance</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select an insurance type.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+                                    <div class="invalid-feedback">Please enter a valid email.</div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="phone" class="form-label">Phone Number (Optional)</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="+92 3XX XXXXXXX">
+                                </div>
+                                <button type="submit" class="btn btn-brand w-100 btn-lg" id="quoteBtn">
+                                    <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+                                    Get My Free Quote
+                                </button>
+                                <div id="quoteStatus" class="mt-3 text-center" role="alert" aria-live="polite" style="display:none"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-up">Why Choose SecureLife?</h2>
+                <div class="row text-center">
+                    <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="feature-card">
+                            <i class="feature-icon fa-solid fa-handshake"></i>
+                            <h5 class="fw-bold">Trusted Advisors</h5>
+                            <p class="text-muted">Our expert team provides personalized advice to find the perfect plan for you.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="feature-card">
+                            <i class="feature-icon fa-solid fa-shield-alt"></i>
+                            <h5 class="fw-bold">Fast & Easy Claims</h5>
+                            <p class="text-muted">Hassle-free process with quick claim settlement. We're here when you need us most.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="feature-card">
+                            <i class="feature-icon fa-solid fa-money-bill-wave"></i>
+                            <h5 class="fw-bold">Competitive Rates</h5>
+                            <p class="text-muted">High-value coverage without the high cost. Maximize your savings and protection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-light-subtle">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-up">Frequently Asked Questions</h2>
+                <div class="accordion" id="faqAccordion" data-aos="fade-up" data-aos-delay="100">
+                    <div class="accordion-item mb-3">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                What types of insurance do you offer?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <p>We offer a full range of insurance products including Health, Car, Life, and Business insurance. You can view all our plans on the <a href="insurance.html">Insurance Plans</a> page.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-3">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                How do I file a claim?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <p>You can file a claim by visiting our <a href="help.html">Help & Support</a> page and filling out the online claim form, or by calling our 24/7 hotline at <a href="tel:+923001234567">+92 300 1234567</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Can I manage my policy online?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <p>Yes, all our policyholders can log in to their personalized dashboard through the <a href="login.html">Login</a> page to manage policies, make payments, and update personal information.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" data-aos="fade-up">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <h3 class="cta-title">Ready to secure your future?</h3>
+                        <p class="lead mt-3">Contact us today for a free consultation and find the protection you deserve.</p>
+                        <a href="contact.html" class="btn btn-lg btn-outline-light mt-3">Contact an Advisor</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="background-color:var(--brand-700);color:#fff;padding-top:40px">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <h5 class="fw-bold text-white">SecureLife</h5>
+                    <p class="text-muted">Your reliable partner in insurance and financial security.</p>
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="col-md-2 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <h5 class="fw-bold text-white">Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="footer-link">About Us</a></li>
+                        <li><a href="service.html" class="footer-link">Our Services</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="fw-bold text-white">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="insurance.html" class="footer-link">Insurance Plans</a></li>
+                        <li><a href="help.html" class="footer-link">FAQs / Help</a></li>
+                        <li><a href="login.html" class="footer-link">Client Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="fw-bold text-white">Newsletter</h5>
+                    <p class="text-muted">Subscribe for updates.</p>
+                    <form id="newsletterForm">
+                        <div class="input-group">
+                            <input type="email" class="form-control" id="newsletterEmail" placeholder="Your email" required>
+                            <button class="btn btn-accent" type="submit" id="newsletterBtn" style="background:var(--accent);color:var(--brand);font-weight:600">Subscribe</button>
+                        </div>
+                        <div id="newsletterMsg" class="mt-2" style="display:none;font-size:14px" role="alert" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+            <hr style="border-color:rgba(255,255,255,0.1)">
+            <div class="text-center py-3">
+                <small class="text-muted">© 2024 SecureLife Insurance Agency. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fa fa-arrow-up"></i></button>
+<a href="https://wa.me/923001234567" class="floating-chat-btn" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp fa-2x"></i>
+</a>
+    
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ once: true, duration: 700 });
+
+            // Theme Toggle Logic (Copied for Consistency)
+            const toggle = document.getElementById('themeToggle');
+            const icon = toggle.querySelector('i');
+            const theme = localStorage.getItem('site-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '');
+            
+            function setTheme(mode) {
+                document.documentElement.setAttribute('data-theme', mode);
+                icon.className = mode === 'dark' ? 'fa fa-sun' : 'fa fa-moon';
+            }
+
+            setTheme(theme);
+
+            toggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? '' : 'dark';
+                setTheme(newTheme);
+                localStorage.setItem('site-theme', newTheme);
+            });
+
+            // Quote Form Handler
+            const form = document.getElementById('quoteForm');
+            const btn = document.getElementById('quoteBtn');
+            const status = document.getElementById('quoteStatus');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                form.classList.remove('was-validated');
+
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    return;
+                }
+
+                const spinner = btn.querySelector('.spinner-border');
+                spinner.classList.remove('d-none');
+                btn.setAttribute('disabled', 'true');
+
+                setTimeout(() => {
+                    spinner.classList.add('d-none');
+                    btn.removeAttribute('disabled');
+                    status.style.display = 'block';
+                    status.innerHTML = '<div class="alert alert-success mb-0">✓ Quote request received. Our advisor will contact you within 24 hours.</div>';
+                    form.reset();
+                    form.classList.remove('was-validated');
+                }, 1500);
+            });
+
+            // Back to Top Button
+            const backToTop = document.getElementById('backToTop');
+            const toggleBackButton = () => {
+                backToTop.style.display = (window.scrollY > 300) ? 'flex' : 'none';
+            };
+            window.addEventListener('scroll', toggleBackButton);
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({top:0, behavior:'smooth'});
+            });
+            toggleBackButton();
+
+            // Newsletter Subscription Handler
+            const nForm = document.getElementById('newsletterForm');
+            const nEmail = document.getElementById('newsletterEmail');
+            const nMsg = document.getElementById('newsletterMsg');
+            
+            nForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                nMsg.style.display = 'block';
+                
+                if (!nEmail.value || !/.+@.+\..+/.test(nEmail.value)) {
+                    nMsg.textContent = 'Please enter a valid email address.';
+                    nMsg.style.color = 'var(--accent)'; 
+                    return;
+                }
+                
+                const nBtn = document.getElementById('newsletterBtn');
+                nBtn.disabled = true;
+                nBtn.textContent = 'Subscribing...';
+                
+                setTimeout(() => {
+                    nBtn.disabled = false;
+                    nBtn.textContent = 'Subscribe';
+                    nMsg.style.color = '#3cff3c'; 
+                    nMsg.textContent = '✓ Thanks — subscription received!';
+                    nEmail.value = '';
+                }, 900);
+            });
+        });
+    </script>
+</html>
